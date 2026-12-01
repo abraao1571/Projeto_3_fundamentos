@@ -1,6 +1,14 @@
+# Equipe - Projeto 3 - Fundamentos da Computação
+# ABRAAO FERREIRA SANTOS SILVA
+# CARLOS EDUARDO DA SILVA AMORIM
+# JOAO ELIVALDO BARROS MORAES
+
+
+# Funções para gerenciar o cadastro e consulta de turmas
 def cadastro(dicionario, id, inscricao):
     
     atividade = input("dê o nome se for (palestra, minicurso, atividade): ")
+    # Usei um loop para garantir que o usuário escolha uma área válida
     while True:
         print("Qual area pertence essa atividade")
         print("1 - Humanas/CCH")
@@ -24,7 +32,9 @@ def cadastro(dicionario, id, inscricao):
             print("Opcao invalido, tenta novamente")
 
     capacidade = int(input("digita capacidade maximo da turma: "))
-
+    
+    # Usei o dicionário para armazenar as informações da turma, incluindo a capacidade, o número de inscritos e o status da turma (Aberto ou Sem vagas).
+    
     dicionario[id] = {"Turma": atividade, "Area": area, "Capacidade": capacidade, "Inscrito": inscricao, "Status": "Aberto"}
     print("Cadastro realizado com sucesso")
     print(f"Sala {id} da turma {atividade} na area {area} com capacidade {capacidade}")
@@ -32,6 +42,8 @@ def cadastro(dicionario, id, inscricao):
     return dicionario
 
 def consultar(dicionario):
+    # Usei um menu para permitir que o usuário escolha entre consultar por área ou por status (Aberto ou Sem vagas). Dependendo da escolha, o programa filtra e exibe as turmas correspondentes.
+
     print("Menu Busca")
     print("1 - Area")
     print("2 - Turmas em Aberto")
@@ -78,6 +90,7 @@ def consultar(dicionario):
     return dicionario
 
 def inscrever(dicionario, id):
+    # Usei a função inscrever para permitir que o usuário se inscreva em uma turma específica, verificando se a turma existe e se ainda há vagas disponíveis. Se a inscrição for bem-sucedida, o número de inscritos é atualizado e o status da turma é alterado para "Sem vagas" quando atingir a capacidade máxima.
     if id not in dicionario:
         print("Sala de turma inválido.")
         return
@@ -92,9 +105,11 @@ def inscrever(dicionario, id):
         turma["Status"] = "Sem vagas"
 
     print(f"Inscrição realizada com sucesso na turma {turma['Turma']} na area {turma['Area']}.")
+    
     return dicionario
     
 def relatorio(dicionario):
+    # Usei a função relatorio para gerar um relatório de lotação crítica, exibindo as turmas que estão com ocupação igual ou superior a 80% da capacidade e com status "Aberto". O relatório inclui informações sobre a sala, turma, área e a quantidade de vagas ocupadas.
     print("\n--- RELATÓRIO DE LOTAÇÃO CRÍTICA ---")
     porcentagem = 80.0
     encontrou = False
@@ -106,9 +121,12 @@ def relatorio(dicionario):
     if not encontrou:
         print("Nenhuma turma com lotação crítica.")
 
-ufma = {}
-id_atual = 1
-inscricao = 0
+    return dicionario
+
+
+ufma = {} #dicionario para armazenar as turmas cadastradas
+id_atual = 1 #inicializa o ID da primeira turma
+inscricao = 0 #inicializa o número de inscritos em 0 para cada turma
 
 while True:
     print("Menu opcao")
