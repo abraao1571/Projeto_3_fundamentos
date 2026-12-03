@@ -8,7 +8,7 @@
 def cadastro(dicionario, id, inscricao):
     
     atividade = input("dê o nome se for (palestra, minicurso, atividade): ")
-    # Usei um loop para garantir que o usuário escolha uma área válida
+    # Usamos um loop para garantir que o usuário escolha uma área válida
     while True:
         print("Qual area pertence essa atividade")
         print("1 - Humanas/CCH")
