@@ -33,7 +33,7 @@ def cadastro(dicionario, id, inscricao):
 
     capacidade = int(input("digita capacidade maximo da turma: "))
     
-    # Usei o dicionário para armazenar as informações da turma, incluindo a capacidade, o número de inscritos e o status da turma (Aberto ou Sem vagas).
+    # Usamos o dicionário para armazenar as informações da turma, incluindo a capacidade, o número de inscritos e o status da turma (Aberto ou Sem vagas).
     
     dicionario[id] = {"Turma": atividade, "Area": area, "Capacidade": capacidade, "Inscrito": inscricao, "Status": "Aberto"}
     print("Cadastro realizado com sucesso")
@@ -42,7 +42,7 @@ def cadastro(dicionario, id, inscricao):
     return dicionario
 
 def consultar(dicionario):
-    # Usei um menu para permitir que o usuário escolha entre consultar por área ou por status (Aberto ou Sem vagas). Dependendo da escolha, o programa filtra e exibe as turmas correspondentes.
+    # Usamos menu para permitir que o usuário escolha entre consultar por área ou por status (Aberto ou Sem vagas). Dependendo da escolha, o programa filtra e exibe as turmas correspondentes.
 
     print("Menu Busca")
     print("1 - Area")
@@ -90,7 +90,7 @@ def consultar(dicionario):
     return dicionario
 
 def inscrever(dicionario, id):
-    # Usei a função inscrever para permitir que o usuário se inscreva em uma turma específica, verificando se a turma existe e se ainda há vagas disponíveis. Se a inscrição for bem-sucedida, o número de inscritos é atualizado e o status da turma é alterado para "Sem vagas" quando atingir a capacidade máxima.
+    # Usamos a função inscrever para permitir que o usuário se inscreva em uma turma específica, verificando se a turma existe e se ainda há vagas disponíveis. Se a inscrição for bem-sucedida, o número de inscritos é atualizado e o status da turma é alterado para "Sem vagas" quando atingir a capacidade máxima.
     if id not in dicionario:
         print("Sala de turma inválido.")
         return
@@ -109,7 +109,7 @@ def inscrever(dicionario, id):
     return dicionario
     
 def relatorio(dicionario):
-    # Usei a função relatorio para gerar um relatório de lotação crítica, exibindo as turmas que estão com ocupação igual ou superior a 80% da capacidade e com status "Aberto". O relatório inclui informações sobre a sala, turma, área e a quantidade de vagas ocupadas.
+    # Usamos a função relatorio para gerar um relatório de lotação crítica, exibindo as turmas que estão com ocupação igual ou superior a 80% da capacidade e com status "Aberto". O relatório inclui informações sobre a sala, turma, área e a quantidade de vagas ocupadas.
     print("\n--- RELATÓRIO DE LOTAÇÃO CRÍTICA ---")
     porcentagem = 80.0
     encontrou = False
