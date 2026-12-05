@@ -5,15 +5,15 @@
 
 
 # Funções para gerenciar o cadastro e consulta de turmas
-def cadastro(dicionario, id, inscricao):
+def cadastro(lista, id):
     
     atividade = input("dê o nome se for (palestra, minicurso, atividade): ")
-    # Usamos um loop para garantir que o usuário escolha uma área válida
+    # Usei um loop para garantir que o usuário escolha uma área válida
     while True:
         print("Qual area pertence essa atividade")
         print("1 - Humanas/CCH")
         print("2 - Sociais/CCSO")
-        print("3 - Exaltas e Tecnologia/CCET")
+        print("3 - Exatas e Tecnologia/CCET")
         print("4 - Biologicas e da Saude/CCBS")
         opcao = int(input("Escolhe opcao: "))
         if opcao == 1:
@@ -23,7 +23,7 @@ def cadastro(dicionario, id, inscricao):
             area = "Sociais/CCSO"
             break
         elif opcao == 3:
-            area = "Exaltas e Tecnologia/CCET"
+            area = "Exatas e Tecnologia/CCET"
             break
         elif opcao == 4:
             area = "Biologicas e da Saude/CCBS"
@@ -33,123 +33,205 @@ def cadastro(dicionario, id, inscricao):
 
     capacidade = int(input("digita capacidade maximo da turma: "))
     
-    # Usamos o dicionário para armazenar as informações da turma, incluindo a capacidade, o número de inscritos e o status da turma (Aberto ou Sem vagas).
+    # Usei o dicionário para armazenar as informações da turma, incluindo a capacidade, o número de inscritos e o status da turma (Aberto ou Sem vagas).
     
-    dicionario[id] = {"Turma": atividade, "Area": area, "Capacidade": capacidade, "Inscrito": inscricao, "Status": "Aberto"}
+    nova_turma = {
+        "id": id,
+        "nome": atividade,
+        "area": area,
+        "capacidade": capacidade,
+        "inscritos": 0,
+        "status": "Aberto"
+    }
     print("Cadastro realizado com sucesso")
-    print(f"Sala {id} da turma {atividade} na area {area} com capacidade {capacidade}")
+    print(f"ID da turma: {id}, Nome da atividade: {atividade}, Area: {area}, Capacidade: {capacidade}, Inscrito: 0, Status: Aberto")
     
-    return dicionario
+    lista.append(nova_turma)
 
-def consultar(dicionario):
-    # Usamos menu para permitir que o usuário escolha entre consultar por área ou por status (Aberto ou Sem vagas). Dependendo da escolha, o programa filtra e exibe as turmas correspondentes.
+    return lista
 
-    print("Menu Busca")
-    print("1 - Area")
-    print("2 - Turmas em Aberto")
+def consultar(lista_atividades):
+    # Verifica antes se a lista está vazia
+    if len(lista_atividades) == 0:
+        print("Nenhuma atividade cadastrada no sistema.")
+        return
+
+    print("\nMenu de Busca")
+    print("1 - Buscar por Area")
+    print("2 - Listar por Status")
     print("0 - Voltar")
-    opcao = int(input("Escolhe opcao: "))
+    opcao = int(input("Escolha uma opcao: "))
 
     if opcao == 1:
-        areas = {
-            1: "Humanas/CCH",
-            2: "Sociais/CCSO",
-            3: "Exaltas e Tecnologia/CCET",
-            4: "Biologicas e da Saude/CCBS",
-        }
-        print(areas)
+        print("\nQual area deseja buscar?")
+        print("1 - Humanas/CCH")
+        print("2 - Sociais/CCSO")
+        print("3 - Exatas e Tecnologia/CCET")
+        print("4 - Biologicas e da Saude/CCBS")
         area_opcao = int(input("Escolha uma area (1 a 4): "))
-        area = areas.get(area_opcao)
 
-        if area is None:
-            print("Opcao invalida")
+        if area_opcao == 1:
+            area_escolhida = "Humanas/CCH"
+        elif area_opcao == 2:
+            area_escolhida = "Sociais/CCSO"
+        elif area_opcao == 3:
+            area_escolhida = "Exatas e Tecnologia/CCET"
+        elif area_opcao == 4:
+            area_escolhida = "Biologicas e da Saude/CCBS"
         else:
-            encontrou = False
-            for sala, info in dicionario.items():
-                if info["Area"] == area:
-                    print(f"Sala: {sala}, Turma: {info['Turma']}, Status: {info['Status']}, Vaga: {info['Inscrito']}/{info['Capacidade']}")
-                    encontrou = True
-            if not encontrou:
-                print("Nenhuma turma encontrada nessa area")
+            print("Opcao de area invalida.")
+            return
+
+        encontrou = False
+        for atividade in lista_atividades:
+            if atividade['area'] == area_escolhida:
+                print(f"ID: {atividade['id']} | Nome: {atividade['nome']} | Status: {atividade['status']} | Vagas: {atividade['inscritos']}/{atividade['capacidade']}")
+                encontrou = True
+
+        if not encontrou:
+            print("Nenhuma atividade encontrada nessa area.")
 
     elif opcao == 2:
+        print("\nQual status deseja listar?")
+        print("1 - Aberto")
+        print("2 - Sem vagas")
+        status_opcao = int(input("Escolha o status (1 ou 2): "))
+
+        if status_opcao == 1:
+            status_escolhido = "Aberto"
+        elif status_opcao == 2:
+            status_escolhido = "Sem vagas"
+        else:
+            print("Opcao de status invalida.")
+            return
+
         encontrou = False
-        for sala, info in dicionario.items():
-            if info["Status"] == "Aberto":
-                print(f"Sala: {sala}, Turma: {info['Turma']}, Area: {info['Area']}, Vaga: {info['Inscrito']}/{info['Capacidade']}")
+        for atividade in lista_atividades:
+            if atividade['status'] == status_escolhido:
+                print(f"ID: {atividade['id']} | Nome: {atividade['nome']} | Area: {atividade['area']} | Vagas: {atividade['inscritos']}/{atividade['capacidade']}")
                 encontrou = True
+
         if not encontrou:
-            print("Nenhuma turma em aberto")
+            print(f"Nenhuma atividade com status '{status_escolhido}'.")
 
     elif opcao == 0:
         return
 
     else:
-        print("Opcao invalida")
+        print("Opcao invalida.")
 
-    return dicionario
-
-def inscrever(dicionario, id):
-    # Usamos a função inscrever para permitir que o usuário se inscreva em uma turma específica, verificando se a turma existe e se ainda há vagas disponíveis. Se a inscrição for bem-sucedida, o número de inscritos é atualizado e o status da turma é alterado para "Sem vagas" quando atingir a capacidade máxima.
-    if id not in dicionario:
-        print("Sala de turma inválido.")
+def inscrever(lista_atividades, id_buscado):
+    # Verifica se existem atividades cadastradas antes de buscar
+    if len(lista_atividades) == 0:
+        print("Nenhuma atividade cadastrada no sistema.")
         return
 
-    turma = dicionario[id]
-    if turma["Status"] == "Sem vagas":
-        print("Não é possível se inscrever. A turma está sem vagas.")
-        return
-
-    turma["Inscrito"] += 1
-    if turma["Inscrito"] >= turma["Capacidade"]:
-        turma["Status"] = "Sem vagas"
-
-    print(f"Inscrição realizada com sucesso na turma {turma['Turma']} na area {turma['Area']}.")
-    
-    return dicionario
-    
-def relatorio(dicionario):
-    # Usamos a função relatorio para gerar um relatório de lotação crítica, exibindo as turmas que estão com ocupação igual ou superior a 80% da capacidade e com status "Aberto". O relatório inclui informações sobre a sala, turma, área e a quantidade de vagas ocupadas.
-    print("\n--- RELATÓRIO DE LOTAÇÃO CRÍTICA ---")
-    porcentagem = 80.0
     encontrou = False
-    for sala, info in dicionario.items():
-        ocupacao = (info["Inscrito"] / info["Capacidade"]) * 100
-        if ocupacao >= porcentagem and info["Status"] == "Aberto":
-            print(f"Sala: {sala}, Turma: {info['Turma']}, Area: {info['Area']}, Vaga: {info['Inscrito']}/{info['Capacidade']} ({ocupacao:.2f}% ocupada)")
-            encontrou = True    
+
+    # Percorre a lista procurando a atividade com o ID informado
+    for atividade in lista_atividades:
+        if atividade['id'] == id_buscado:
+            encontrou = True
+
+            # Verifica se a atividade ja atingiu a capacidade maxima
+            if atividade['status'] == "Sem vagas" or atividade['inscritos'] >= atividade['capacidade']:
+                print("Nao e possivel se inscrever. A atividade esta sem vagas.")
+                return
+
+            # Incrementa 1 participante
+            atividade['inscritos'] += 1
+
+            # Se atingiu o limite apos essa inscricao, muda o status automaticamente
+            if atividade['inscritos'] >= atividade['capacidade']:
+                atividade['status'] = "Sem vagas"
+
+            print(f"Inscricao realizada com sucesso na atividade '{atividade['nome']}' ({atividade['area']}).")
+            print(f"Vagas ocupadas: {atividade['inscritos']}/{atividade['capacidade']} | Status: {atividade['status']}")
+            break  # Para o loop pois o ID ja foi encontrado
+
+    # Se percorreu toda a lista e nao achou o ID
     if not encontrou:
-        print("Nenhuma turma com lotação crítica.")
+        print("ID de atividade nao encontrado.")
+    
+def relatorio(lista_atividades):
+    print("\n--- RELATORIO DE LOTACAO CRITICA ---")
 
-    return dicionario
+    if len(lista_atividades) == 0:
+        print("Nenhuma atividade cadastrada no sistema.")
+        return
 
+    porcentagem_critica = 80.0
+    encontrou = False
 
-ufma = {} #dicionario para armazenar as turmas cadastradas
-id_atual = 1 #inicializa o ID da primeira turma
-inscricao = 0 #inicializa o número de inscritos em 0 para cada turma
+    # Percorre todas as atividades cadastradas na lista
+    for atividade in lista_atividades:
+        # Evita divisao por zero caso a capacidade seja 0
+        if atividade['capacidade'] > 0:
+            ocupacao = (atividade['inscritos'] / atividade['capacidade']) * 100
 
+            # Verifica se atingiu 80% ou mais e ainda esta com status Aberto
+            if ocupacao >= porcentagem_critica and atividade['status'] == "Aberto":
+                vagas_restantes = atividade['capacidade'] - atividade['inscritos']
+                print(
+                    f"ID: {atividade['id']} | "
+                    f"Nome: {atividade['nome']} | "
+                    f"Ocupacao: {ocupacao:.2f}% | "
+                    f"Vagas restantes: {vagas_restantes}"
+                )
+                encontrou = True
+
+    if not encontrou:
+        print("Nenhuma atividade com lotacao critica no momento.")
+
+    return lista_atividades
+
+# Inicializa a lista principal que vai guardar os dicionarios de cada atividade
+ufma = []
+id_atual = 1  # Controla o ID sequencial automatico
+
+# Loop principal do sistema (roda ate o usuario digitar 0)
 while True:
-    print("Menu opcao")
+    print("\nMENU DE OPCOES")
     print("1 - Cadastrar Atividade")
-    print("2 - Constultar Turmas")
+    print("2 - Consultar Atividades")
     print("3 - Realizar Inscricao")
-    print("4 - Relatorio de lotacao critica")
-    print("5 - Imprimir Turmas")
+    print("4 - Relatorio de Lotacao Critica")
+    print("5 - Listar Todas as Atividades")
     print("0 - Sair")
-    opcao = int(input("Escolhe a opcao: "))
+
+    opcao = int(input("Escolha uma opcao: "))
+
     if opcao == 1:
-        cadastro(ufma, id_atual, inscricao)
-        id_atual += 1
+        cadastro(ufma, id_atual)
+        id_atual += 1  # Incrementa o ID para a proxima atividade
+
     elif opcao == 2:
         consultar(ufma)
+
     elif opcao == 3:
-        id_turma = int(input("Informe a sala da turma para inscrição: "))
-        inscrever(ufma, id_turma)
+        id_atividade = int(input("Informe o ID da atividade para inscricao: "))
+        inscrever(ufma, id_atividade)
+
     elif opcao == 4:
         relatorio(ufma)
+
     elif opcao == 5:
-        print(ufma)
+        if len(ufma) == 0:
+            print("Nenhuma atividade cadastrada.")
+        else:
+            print("\nTODAS AS ATIVIDADES")
+            for atividade in ufma:
+                print(
+                    f"ID: {atividade['id']} | "
+                    f"Nome: {atividade['nome']} | "
+                    f"Area: {atividade['area']} | "
+                    f"Vagas: {atividade['inscritos']}/{atividade['capacidade']} | "
+                    f"Status: {atividade['status']}"
+                )
+
     elif opcao == 0:
+        print("Encerrando o sistema...")
         break
+
     else:
-        print("Opcao invalida")
+        print("Opcao invalida, tente novamente.")
